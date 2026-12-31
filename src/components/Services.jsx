@@ -1,41 +1,61 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import FadeIn from './ui/FadeIn';
+import { clamp, prefersReducedMotion } from '../lib/corpus';
 
+// Four large lines. The one at the centre of the screen carries the most weight,
+// the way attention moves through a text.
 const Services = () => {
   const { t } = useTranslation();
   const items = t('expertise.items', { returnObjects: true });
+  const listRef = useRef(null);
+
+  useEffect(() => {
+    const rows = [...listRef.current.children];
+    const paint = () => {
+      const middle = window.innerHeight * 0.5;
+      rows.forEach((row) => {
+        const r = row.getBoundingClientRect();
+        const d = Math.abs(r.top + r.height / 2 - middle) / (window.innerHeight * 0.34);
+        const focus = prefersReducedMotion() ? 1 : clamp(1 - d) ** 1.4;
+        row.style.setProperty('--w', Math.round(130 + focus * 670));
+        row.style.setProperty('--o', 0.38 + focus * 0.62);
+        row.style.setProperty('--d', clamp((focus - 0.35) / 0.4));
+      });
+    };
+    let frame = 0;
+    const onScroll = () => {
+      if (!frame)
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          paint();
+        });
+    };
+    paint();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
 
   return (
-    <section id="expertise" className="section-light">
-      <FadeIn as="h2" y={40} className="heading-xl mb-16 text-center text-night sm:mb-20 md:mb-28">
-        {t('expertise.heading')}
-      </FadeIn>
-
-      <ul className="mx-auto max-w-5xl">
-        {items.map((item, i) => (
-          <FadeIn
-            as="li"
-            key={item.title}
-            delay={i * 0.1}
-            className="group flex items-start gap-6 border-t py-8 sm:gap-10 sm:py-10 md:gap-14 md:py-12"
-            style={{ borderColor: 'rgba(12, 12, 12, 0.15)' }}
-          >
-            <span
-              className="shrink-0 font-black leading-none text-night transition-colors duration-300 group-hover:text-magenta"
-              style={{ fontSize: 'clamp(3rem, 10vw, 140px)' }}
+    <section id="expertise" className="bg-night py-[18vh]">
+      <h2 className="sr-only">{t('expertise.heading')}</h2>
+      <ul ref={listRef} className="wrap">
+        {items.map((item) => (
+          <li key={item.title} className="py-5 md:py-7 lg:grid lg:grid-cols-12 lg:items-end lg:gap-8">
+            <h3
+              className="lg:col-span-7"
+              style={{ fontWeight: 'var(--w, 500)', opacity: 'var(--o, 1)', fontSize: 'clamp(2.25rem, 8.4vw, 7.5rem)', lineHeight: 0.98, letterSpacing: '-0.045em' }}
             >
-              0{i + 1}
-            </span>
-            <div className="flex flex-col gap-2 pt-2 sm:gap-3 md:pt-4">
-              <h3 className="font-medium uppercase text-night" style={{ fontSize: 'clamp(1rem, 2.2vw, 2.1rem)' }}>
-                {item.title}
-              </h3>
-              <p className="max-w-2xl font-light leading-relaxed text-night/60" style={{ fontSize: 'clamp(0.85rem, 1.6vw, 1.25rem)' }}>
-                {item.desc}
-              </p>
-            </div>
-          </FadeIn>
+              {item.title}
+            </h3>
+            <p className="mt-3 max-w-[30rem] text-[18px] leading-snug text-sky-soft md:text-[21px] lg:col-span-5 lg:mb-3 lg:mt-0" style={{ opacity: 'var(--d, 1)' }}>
+              {item.line}
+            </p>
+          </li>
         ))}
       </ul>
     </section>

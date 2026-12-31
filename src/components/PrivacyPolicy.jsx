@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Shield } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const PrivacyPolicy = () => {
@@ -9,9 +9,9 @@ const PrivacyPolicy = () => {
       <div className="max-w-4xl mx-auto px-6 py-24">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 font-medium uppercase tracking-widest text-sm text-mist hover:opacity-70 transition-colors mb-12 group"
+          className="inline-flex items-center gap-2 font-medium text-mist hover:opacity-70 transition-opacity mb-12"
         >
-          <ArrowLeft size={18} className="group-hover:-translate-x-1 transition-transform" />
+          <ArrowLeft size={18}  />
           Retour au portfolio
         </Link>
 
@@ -21,21 +21,18 @@ const PrivacyPolicy = () => {
           transition={{ duration: 0.6 }}
         >
           <div className="flex items-center gap-4 mb-8">
-            <div className="p-3 bg-magenta/20 rounded-full text-mist">
-              <Shield size={32} />
-            </div>
-            <h1 className="hero-heading text-4xl md:text-6xl font-black uppercase tracking-tight">
+            <h1 className="text-4xl md:text-6xl font-medium tracking-[-0.03em]">
               Politique de Confidentialité
             </h1>
           </div>
 
-          <p className="text-mist/50 text-sm font-light mb-12">
+          <p className="text-mist-dim text-sm mb-12">
             Dernière mise à jour : Avril 2026
           </p>
 
-          <div className="space-y-10 text-mist/70 font-light leading-relaxed">
+          <div className="space-y-10 text-mist-dim leading-relaxed">
             <section>
-              <h2 className="text-xl font-medium uppercase text-mist mb-4">1. Introduction</h2>
+              <h2 className="text-xl font-medium text-mist mb-4">1. Introduction</h2>
               <p>
                 Bienvenue sur le portfolio de Kokou Armand Light DJOSSOU. La protection de vos données
                 personnelles est une priorité. Cette politique de confidentialité explique quelles
@@ -44,7 +41,7 @@ const PrivacyPolicy = () => {
             </section>
 
             <section>
-              <h2 className="text-xl font-medium uppercase text-mist mb-4">2. Données Collectées</h2>
+              <h2 className="text-xl font-medium text-mist mb-4">2. Données Collectées</h2>
               <p className="mb-4">Nous collectons les données suivantes :</p>
               <ul className="list-disc list-inside space-y-2 ml-4">
                 <li>
@@ -65,7 +62,7 @@ const PrivacyPolicy = () => {
             </section>
 
             <section>
-              <h2 className="text-xl font-medium uppercase text-mist mb-4">3. Utilisation des Données</h2>
+              <h2 className="text-xl font-medium text-mist mb-4">3. Utilisation des Données</h2>
               <p className="mb-4">Vos données sont utilisées pour :</p>
               <ul className="list-disc list-inside space-y-2 ml-4">
                 <li>Répondre à vos demandes de contact et de collaboration</li>
@@ -76,7 +73,7 @@ const PrivacyPolicy = () => {
             </section>
 
             <section>
-              <h2 className="text-xl font-medium uppercase text-mist mb-4">4. Partage des Données</h2>
+              <h2 className="text-xl font-medium text-mist mb-4">4. Partage des Données</h2>
               <p>
                 Vos données personnelles ne sont jamais vendues à des tiers. Elles peuvent être partagées
                 avec les services suivants uniquement dans le cadre du fonctionnement du site :
@@ -89,7 +86,7 @@ const PrivacyPolicy = () => {
             </section>
 
             <section>
-              <h2 className="text-xl font-medium uppercase text-mist mb-4">5. Conservation des Données</h2>
+              <h2 className="text-xl font-medium text-mist mb-4">5. Conservation des Données</h2>
               <p>
                 Les données du formulaire de contact sont conservées uniquement dans notre boîte email.
                 Les données analytics sont conservées selon les politiques de rétention de Firebase
@@ -99,7 +96,7 @@ const PrivacyPolicy = () => {
             </section>
 
             <section>
-              <h2 className="text-xl font-medium uppercase text-mist mb-4">6. Vos Droits</h2>
+              <h2 className="text-xl font-medium text-mist mb-4">6. Vos Droits</h2>
               <p className="mb-4">Conformément au RGPD, vous disposez des droits suivants :</p>
               <ul className="list-disc list-inside space-y-2 ml-4">
                 <li>Droit d'accès à vos données personnelles</li>
@@ -117,7 +114,7 @@ const PrivacyPolicy = () => {
             </section>
 
             <section>
-              <h2 className="text-xl font-medium uppercase text-mist mb-4">7. Cookies</h2>
+              <h2 className="text-xl font-medium text-mist mb-4">7. Cookies</h2>
               <p>
                 Ce site utilise des cookies techniques indispensables au fonctionnement du site,
                 ainsi que des cookies analytiques de Firebase pour mesurer l'audience. Vous pouvez
@@ -128,7 +125,7 @@ const PrivacyPolicy = () => {
             </section>
 
             <section>
-              <h2 className="text-xl font-medium uppercase text-mist mb-4">8. Contact</h2>
+              <h2 className="text-xl font-medium text-mist mb-4">8. Contact</h2>
               <p>
                 Pour toute question relative à cette politique de confidentialité, vous pouvez
                 nous contacter à :{' '}

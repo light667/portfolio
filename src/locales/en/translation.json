@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Light DJOSSOU — AI & Machine Learning Engineer"
+    "title": "Light Djossou, AI & Machine Learning Engineer"
   },
   "nav": {
     "about": "About",
@@ -11,294 +11,321 @@
     "cta": "Get in touch",
     "menu": "Open menu",
     "close": "Close menu",
-    "lang": "Passer en français"
+    "lang": "Passer en français",
+    "label": "Main navigation"
   },
   "hero": {
-    "greeting": "Hi, i’m Light",
-    "tagline": "an AI & machine learning engineer building end-to-end AI systems",
-    "eyebrow": "AI & Machine Learning Engineer",
-    "roles": ["Machine Learning Engineer", "RAG & LLM systems", "AI agents & tool calling", "Data → Model → Product"],
-    "first_names": "Kokou Armand",
-    "lead": "I build end-to-end AI systems: from data preparation to evaluated models, all the way to RAG assistants and conversational agents that serve real users.",
-    "location": "Lomé, Togo",
-    "status": "Open to AI / ML opportunities",
-    "cta_projects": "View my projects",
-    "cta_cv": "Download résumé",
-    "photo_alt": "Portrait of Light DJOSSOU, AI & Machine Learning Engineer",
-    "sticker": "ML · RAG · Agents",
-    "stats": [
-      { "value": "2", "label": "AI / ML internships in 2026" },
-      { "value": "9+", "label": "AI & ML projects" },
-      { "value": "4", "label": "hackathons" }
-    ]
+    "h1": "Light Djossou, AI and Machine Learning Engineer",
+    "tagline": "AI & Machine Learning Engineer. I build systems that retrieve, predict and act, and I measure how well they do it.",
+    "cta_projects": "See the projects",
+    "photo_alt": "Portrait of Light Djossou, arms crossed"
   },
   "about": {
-    "heading": "About me",
-    "animated": "I build end-to-end AI systems: framing the problem, preparing the data, modeling and evaluation, then shipping it as an API, a RAG assistant or a conversational agent. In 2026, two AI / ML internships at Mawaba Technologies and AnalystLab Africa. Let's build something useful together!",
-    "label": "01 — About",
-    "title": "From raw data to AI systems that matter.",
-    "p1": "I'm Light DJOSSOU, an AI & Machine Learning Engineer in training at the École Nationale Polytechnique in Lomé (BSc in AI & Big Data). My focus is the full lifecycle of an AI project: framing the problem, then delivering an evaluated model served through an API, a RAG assistant or a conversational agent.",
-    "p2": "In 2026 I completed two AI / ML internships back to back: a RAG assistant for ARCEP at Mawaba Technologies, then a customer churn prediction project at AnalystLab Africa, while building software in a team at Neuractif Initiatives. My goal: put AI to work for businesses and African entrepreneurship.",
-    "pipeline_title": "My end-to-end approach",
-    "pipeline": [
-      { "step": "Frame", "desc": "Business goal, target variable, success metrics." },
-      { "step": "Prepare", "desc": "Cleaning, encoding, outliers, feature engineering." },
-      { "step": "Model", "desc": "Classical ML, LLMs, RAG pipelines, agents." },
-      { "step": "Evaluate & ship", "desc": "Fit-for-purpose metrics, tests, FastAPI services." }
-    ],
-    "facts": [
-      { "label": "Education", "value": "BSc in AI & Big Data — École Nationale Polytechnique, Lomé" },
-      { "label": "Based in", "value": "Lomé, Togo" },
-      { "label": "Languages", "value": "French (native) · English (intermediate, technical)" }
-    ]
+    "heading": "About",
+    "animated": "I take a problem, prepare its data, train or assemble the right models, then measure. In 2026 I built an assistant at Mawaba Technologies that answers from 95 Togolese legal texts, and models at AnalystLab Africa that spot customers about to leave and patients who will not show up."
   },
   "expertise": {
-    "heading": "Expertise",
-    "label": "02 — Expertise",
-    "title": "What I build",
-    "subtitle": "Four areas where I deliver, from prototype to working system.",
+    "heading": "What I do",
     "items": [
       {
-        "title": "Predictive Machine Learning",
-        "desc": "Classification, regression and scoring: documented scikit-learn pipelines, feature engineering, model selection and comparison, metrics chosen for the business problem."
+        "title": "Retrieve",
+        "line": "Assistants that answer from your documents, with their sources."
       },
       {
-        "title": "RAG & Generative AI",
-        "desc": "Assistants that answer from your documents with grounded, sourced answers: corpus extraction and chunking, vector databases (ChromaDB, Pinecone), LLMs (Mistral, Gemini)."
+        "title": "Predict",
+        "line": "Models that spot a departure, a risk or an absence in time."
       },
       {
-        "title": "Conversational agents",
-        "desc": "Agents that take action: multi-turn dialogue with memory, tool calling, explicit confirmation before any action, hand-off to a human."
+        "title": "Act",
+        "line": "Agents that use tools and ask for confirmation before committing to anything."
       },
       {
-        "title": "Data & integration",
-        "desc": "Data analysis and preparation (SQL, Pandas), serving models through FastAPI and integrating them into web and mobile products (Supabase, Flutter)."
+        "title": "Measure",
+        "line": "Tests and scores on unseen data, before trusting a model."
       }
     ]
-  },
-  "pipelines": {
-    "heading": "Under the hood",
-    "label": "03 — Under the hood",
-    "title": "My systems, running.",
-    "subtitle": "Three architectures I design and ship. Pick one and watch it run, step by step.",
-    "running": "running",
-    "replay": "Replay",
-    "modes": {
-      "rag": {
-        "tab": "RAG pipeline",
-        "steps": [
-          { "name": "Question", "tool": "natural language" },
-          { "name": "Embedding", "tool": "Mistral embed" },
-          { "name": "Retrieval", "tool": "ChromaDB · top-k" },
-          { "name": "Context", "tool": "re-ranking" },
-          { "name": "Generation", "tool": "Mistral · Gemini" },
-          { "name": "Answer", "tool": "cited sources" }
-        ],
-        "logs": [
-          "query: \"What coverage obligations apply to a mobile operator?\"",
-          "embed(query) → dense vector",
-          "chroma.similarity_search(k=4) → 4 relevant passages",
-          "rerank(passages) → 3 passages kept in context",
-          "llm.generate(prompt + context) · low temperature",
-          "✓ answer grounded in sources [1] [2] [3]"
-        ]
-      },
-      "ml": {
-        "tab": "ML pipeline",
-        "steps": [
-          { "name": "Data", "tool": "Pandas · SQL" },
-          { "name": "Cleaning", "tool": "imputation · IQR" },
-          { "name": "Features", "tool": "feature engineering" },
-          { "name": "Training", "tool": "scikit-learn · LightGBM" },
-          { "name": "Evaluation", "tool": "AUC · recall · F1" },
-          { "name": "Serving", "tool": "FastAPI" }
-        ],
-        "logs": [
-          "load(\"telco.csv\") → 7,043 rows × 21 columns",
-          "TotalCharges: 11 blank values detected → fixed",
-          "+3 features: TenureGroup, NumServices, AvgChargePerService",
-          "cross_validate(LogReg, RandomForest, GradientBoosting)",
-          "models compared on business metrics",
-          "✓ pipeline serialized → POST /predict"
-        ]
-      },
-      "agent": {
-        "tab": "Tool-using agent",
-        "steps": [
-          { "name": "Message", "tool": "customer · web" },
-          { "name": "Reasoning", "tool": "LLM · intent" },
-          { "name": "Tool", "tool": "create_order · Zod" },
-          { "name": "Confirmation", "tool": "human in the loop" },
-          { "name": "Action", "tool": "live dashboard" }
-        ],
-        "logs": [
-          "user: \"2 grilled chickens, delivery to Bè\"",
-          "llm → intent: order · 2 items recognized",
-          "tool_call create_order({ items, delivery }) · schema validated",
-          "summary computed by code → awaiting confirmation",
-          "✓ order confirmed → sent to the dashboard"
-        ]
-      }
-    }
   },
   "experience": {
     "heading": "Experience",
-    "label": "04 — Experience",
-    "title": "Professional experience",
-    "view": "See the work",
     "items": {
       "analystlab": {
+        "title": "AnalystLab Africa",
         "role": "Machine Learning Engineering Intern",
         "date": "Aug – Sep 2026",
-        "place": "Internship",
-        "context": "Customer churn prediction — Telco dataset (7,043 customers, 21 features)",
-        "points": [
-          "Business framing: defined the target variable, evaluation metrics and candidate algorithms.",
-          "Documented preprocessing: missing values, encoding, scaling, outlier treatment (IQR, Z-score).",
-          "Feature engineering (3 new features), feature selection, training and comparison of classification models with scikit-learn."
+        "kind": "Machine Learning Engineering Intern, Aug – Sep 2026, internship",
+        "done": [
+          "Telecom churn: data preparation, SMOTE and five models compared. 0.835 ROC-AUC on the test set.",
+          "Missed medical appointments: a Python package with data validation, a versioned model and 23 tests.",
+          "A data leak spotted and removed before training."
         ]
       },
       "mawaba": {
+        "title": "Mawaba Technologies",
         "role": "AI Intern",
         "date": "Feb – Jun 2026",
-        "place": "Internship · Texas, USA, remote",
-        "context": "RAG assistant for ARCEP",
-        "points": [
-          "Built a RAG assistant with LangChain and ChromaDB, integrating LLMs (Mistral, Gemini).",
-          "Natural-language querying of a document corpus with source-grounded answers.",
-          "Deepened skills in LLM architectures, RAG pipelines, prompt engineering and data analysis."
+        "kind": "AI Intern, Feb – Jun 2026, remote internship (Texas)",
+        "done": [
+          "An assistant that answers from 95 telecom legal texts, split into 2,145 extracts.",
+          "Retrieval with Pinecone, reranking, then Mistral answers grounded in the texts.",
+          "Evaluated on 106 questions: the right passages are found with a recall of 0.96."
         ]
       },
       "neuractif": {
+        "title": "Neuractif Initiatives",
         "role": "Volunteer Software Developer",
         "date": "Since Jan 2026",
-        "place": "Volunteer",
-        "context": "Digital and educational non-profit",
-        "points": [
+        "kind": "Volunteer Software Developer, Since Jan 2026, volunteering",
+        "done": [
           "Software and AI development in a team, in an agile project setting.",
           "Contributing to digital projects with an educational and social purpose."
         ]
       }
-    }
+    },
+    "site": "Organisation website"
   },
   "projects": {
     "heading": "Projects",
-    "others": "More projects",
-    "label": "05 — Projects",
-    "title": "Selected AI projects",
-    "subtitle": "Machine Learning, RAG, agents and AI products, built during internships, hackathons or on my own.",
-    "all_github": "See everything on GitHub",
-    "filters": {
-      "all": "All",
-      "ml": "Machine Learning",
-      "rag": "RAG & LLM",
-      "agent": "Agents",
-      "product": "AI products"
-    },
-    "featured": "Featured project",
-    "wip": "In progress",
-    "private": "Client project",
-    "live": "Demo",
+    "live": "Try Oren",
     "code": "Code",
     "items": {
       "oren": {
         "title": "Oren",
-        "kind": "AI agent · Meta AI Hackathon",
-        "desc": "AI assistant platform for small businesses in French-speaking Africa. From a photo of the menu and a voice message, an owner gets an assistant in under an hour that answers customers in French, composes the order, waits for explicit confirmation, then sends it to a live dashboard.",
-        "highlights": [
-          "Multi-tenant architecture, PostgreSQL Row Level Security on every table",
-          "Capability-based tool registry: the agent only gets the tools it is allowed",
-          "Multimodal onboarding: vision on menu photos and voice transcription"
-        ]
+        "line": "AI ordering agent for restaurants",
+        "kind": "AI agent, Meta AI hackathon",
+        "problem": "A small restaurant in Lomé has nobody to answer messages all day. And an ordinary chatbot makes up prices.",
+        "done": [
+          "An agent that answers in French, builds the order and sends it to the restaurant's dashboard.",
+          "Setup from a photo of the menu and a voice message.",
+          "Prices computed by code, and a customer confirmation before anything is sent: the model proposes, it does not decide."
+        ],
+        "result": "Live at oren.kekeliai.com, with a restaurant to try."
       },
       "arcep": {
-        "title": "ARCEP RAG assistant",
-        "kind": "RAG · Mawaba Technologies internship",
-        "desc": "Natural-language querying of ARCEP's document corpus, with answers grounded in the sources."
+        "title": "ARCEP RAG",
+        "line": "Regulatory assistant over 95 telecom texts",
+        "kind": "RAG, internship at Mawaba Technologies",
+        "metrics": [
+          {
+            "value": 0.96,
+            "label": "Recall"
+          },
+          {
+            "value": 0.93,
+            "label": "Precision"
+          },
+          {
+            "value": 0.93,
+            "label": "Relevance"
+          },
+          {
+            "value": 0.87,
+            "label": "Faithfulness"
+          }
+        ],
+        "problem": "Finding one rule across 95 laws, decrees and orders takes hours of reading.",
+        "done": [
+          "Splitting by article, keeping the title of the text and chapter: 2,145 extracts.",
+          "Two-step retrieval: Pinecone returns 15 extracts, a second model reranks them.",
+          "An evaluation with RAGAS on 106 questions."
+        ],
+        "result": "The right passages are almost always found, and every answer shows its sources.",
+        "note": "Scores from 0 to 1, averaged over the 93 questions for which passages were found."
       },
       "churn": {
         "title": "Customer Churn Prediction",
-        "kind": "ML · AnalystLab Africa internship",
-        "desc": "End-to-end pipeline on 7,043 telecom customers: cleaning, 3 engineered features, encoding, outlier treatment, feature selection and comparison of classification models."
+        "line": "Predicting customer departures for a telecom operator",
+        "kind": "Machine learning, internship at AnalystLab Africa",
+        "metrics": [
+          {
+            "value": "7,043",
+            "label": "customers"
+          },
+          {
+            "value": 5,
+            "label": "models compared"
+          },
+          {
+            "value": 0.743,
+            "label": "recall"
+          },
+          {
+            "value": 0.835,
+            "label": "ROC-AUC"
+          }
+        ],
+        "problem": "A telecom operator loses more than one customer in four. Noticing too late costs more than a false alarm.",
+        "done": [
+          "Documented cleaning and preparation, with three engineered features.",
+          "Class rebalancing with SMOTE, on the training data only.",
+          "Compared Random Forest, logistic regression, Gradient Boosting, XGBoost and a decision tree."
+        ],
+        "result": "Random Forest is recommended: it finds 74% of the customers who leave, on unseen data."
+      },
+      "tdev": {
+        "title": "Document AI Agent",
+        "line": "Document assistant with source citations",
+        "kind": "RAG and agent, TDEV workshop",
+        "problem": "An assistant that makes up an answer is worse than no assistant.",
+        "done": [
+          "An assistant built from the 5 PDFs of a fictional hotel, citing the file and page.",
+          "Three protections against a booby-trapped document.",
+          "An agent with several tools, tested on its tool choices and answers."
+        ],
+        "result": "On ten held-out questions, the right passage is in the top three eight times. The notebook was the workshop's material."
+      },
+      "health": {
+        "title": "HealthConnect No-\u2060Show Prediction",
+        "line": "ML pipeline predicting missed medical appointments",
+        "kind": "ML engineering, internship at AnalystLab Africa",
+        "problem": "Every missed appointment is a slot lost for another patient.",
+        "done": [
+          "A Python package: data validation, cleaning, features, training, versioned model.",
+          "A split over time, so the model never learns from the future.",
+          "A leak spotted: one column gave the answer away, and the pipeline drops it."
+        ],
+        "result": "23 passing tests and a first baseline model, with a 0.66 ROC-AUC. The next step is to improve it."
       },
       "credit": {
         "title": "Credit Scoring",
-        "kind": "ML · Credit risk",
-        "desc": "Loan default prediction on Home Credit Default Risk (~8% defaults): multi-table feature engineering, LightGBM, SHAP explainability, a decision threshold based on business cost, served through an API."
+        "kind": "In progress",
+        "problem": "Predicting who will not repay a loan, when only about 8% of customers default.",
+        "done": [
+          "The groundwork: logistic regression baseline, tests, continuous integration and Docker.",
+          "Next: LightGBM, SHAP explanations, a cost-based threshold, an API."
+        ]
       },
       "otr": {
-        "title": "OTR tax RAG",
-        "kind": "RAG · Togolese tax law",
-        "desc": "Assistant for Togolese tax law. A PDF → Markdown extraction pipeline that preserves the legal structure (books, titles, articles, footnotes) for reliable chunking and precise citations. 61 automated tests."
+        "title": "OTR RAG",
+        "kind": "Togolese tax law, in progress",
+        "problem": "The tax code is full of cross-references, scales and notes. Naive splitting mixes up articles.",
+        "done": [
+          "A pipeline from PDF to clean text that keeps books, titles, articles and notes.",
+          "Automatic checks on article numbering, and 61 tests.",
+          "Next: retrieval and answers."
+        ]
       },
       "belvedere": {
-        "title": "Hôtel Belvédère RAG",
-        "kind": "SQL + LLM · Data & AI Summer 2026",
-        "desc": "A system combining SQL queries and an LLM to answer guests' questions from the hotel's own data."
+        "title": "Belvedere Hotel Assistant",
+        "kind": "SQL + LLM",
+        "problem": "A hotel's rates and availability live in a database, not in a text.",
+        "done": [
+          "A system that combines SQL queries and an LLM to answer guests from the hotel's data."
+        ]
       },
       "orderbot": {
         "title": "LIGHTFOOD OrderBot",
         "kind": "Conversational agent",
-        "desc": "Restaurant ordering agent: multi-turn dialogue with memory, per-user session isolation, automatic total calculation, prompt engineering."
-      },
-      "pulse": {
-        "title": "Pulse AI",
-        "kind": "AI product · Africa Developers Hackathon",
-        "desc": "AI symptom analysis, routing to the right healthcare facility and mental health support for West Africa, in French, English, Hausa, Yoruba and Ewe."
-      },
-      "flyai": {
-        "title": "Fly AI",
-        "kind": "AI product · EdTech",
-        "desc": "A platform that helps African students find scholarships, strengthen their applications and maximise their chances with personalised recommendations."
+        "problem": "Taking an order means remembering what was already said.",
+        "done": [
+          "A dialogue with memory, from the menu to delivery and the total.",
+          "A separate session for each user.",
+          "My first agent: Oren is what came next."
+        ]
       }
-    }
+    },
+    "colab": "Open in Colab"
   },
   "skills": {
     "heading": "Skills",
-    "label": "06 — Skills",
-    "title": "Technical toolbox",
     "groups": [
       {
         "id": "ml",
         "title": "Machine Learning",
-        "items": ["scikit-learn", "PyTorch", "Random Forest", "Gradient Boosting", "LightGBM", "Classification", "Regression", "Model evaluation", "Feature engineering", "SHAP"]
+        "items": [
+          "scikit-learn",
+          "PyTorch",
+          "Random Forest",
+          "Gradient Boosting",
+          "XGBoost",
+          "Classification",
+          "Regression",
+          "Model evaluation",
+          "Feature engineering",
+          "SMOTE"
+        ]
       },
       {
         "id": "genai",
         "title": "Generative AI & RAG",
-        "items": ["LLMs (Mistral, Gemini)", "LangChain", "LlamaIndex", "ChromaDB", "Pinecone", "Hugging Face", "Prompt engineering", "Fine-tuning", "Agents & tool calling", "Chainlit"]
+        "items": [
+          "LLMs (Mistral, Gemini)",
+          "LangChain",
+          "LlamaIndex",
+          "ChromaDB",
+          "FAISS",
+          "Pinecone",
+          "RAGAS",
+          "Hugging Face",
+          "Prompt engineering",
+          "Fine-tuning",
+          "Agents & tool calling",
+          "Chainlit"
+        ]
       },
       {
         "id": "data",
         "title": "Data",
-        "items": ["Python", "SQL", "Pandas", "NumPy", "Matplotlib", "Seaborn", "Jupyter", "Data cleaning & preprocessing"]
+        "items": [
+          "Python",
+          "SQL",
+          "Pandas",
+          "NumPy",
+          "Matplotlib",
+          "Seaborn",
+          "Jupyter",
+          "Data cleaning & preprocessing"
+        ]
       },
       {
         "id": "dev",
         "title": "Engineering & tools",
-        "items": ["FastAPI", "REST APIs", "Supabase", "Docker", "pytest", "Git", "GitHub", "GitLab", "Flutter / Dart", "Java", "C"]
+        "items": [
+          "FastAPI",
+          "REST APIs",
+          "Supabase",
+          "Docker",
+          "pytest",
+          "Git",
+          "GitHub",
+          "GitLab",
+          "Flutter / Dart",
+          "Java",
+          "C"
+        ]
       }
-    ]
+    ],
+    "choose": "Choose a family of skills"
   },
   "achievements": {
-    "label": "07 — Hackathons & certifications",
-    "title": "Competitions and certifications",
     "hackathons_title": "Hackathons",
-    "hackathons": ["AI4Youth", "TogoCodeRun", "Smart Junior Enterprise Challenge", "Africa Developers Hackathon"],
-    "certs_title": "Certifications",
-    "certs": [
-      { "name": "AI4Youth", "org": "Neuractif Initiatives", "year": "2025" },
-      { "name": "TechFuPro", "org": "University of Lomé", "year": "2025" },
-      { "name": "Smart Junior Enterprise", "org": "FLAMBEAU EEJ", "year": "2025" }
+    "hackathons": [
+      {
+        "name": "Meta AI Hackathon",
+        "detail": "Oren"
+      },
+      {
+        "name": "Africa Developers Hackathon",
+        "detail": "Pulse AI · Team 34AI"
+      },
+      {
+        "name": "AI4Youth"
+      },
+      {
+        "name": "TogoCodeRun"
+      },
+      {
+        "name": "SMART Junior Entreprises Challenge"
+      }
     ],
-    "interests_title": "Interests",
-    "interests": ["Applied AI for business", "Entrepreneurship", "Hackathons", "Open source", "Digital & educational outreach"]
+    "gallery_title": "Certificates",
+    "gallery_hint": "Click a certificate to enlarge it.",
+    "verify": "Verify",
+    "open": "Enlarge certificate",
+    "close": "Close"
   },
   "contact": {
-    "heading": "Contact",
-    "label": "08 — Contact",
-    "title": "Let's talk about your AI project.",
-    "intro": "Internship, full-time role, freelance work or collaboration in AI and Machine Learning: drop me a line, I reply quickly.",
+    "heading": "Write to me",
+    "intro": "An internship, a role or a project in AI and machine learning? Tell me what you are trying to solve.",
     "name": "Full name",
     "name_ph": "Your name",
     "email": "Email address",
@@ -322,10 +349,33 @@
     "decline": "Decline"
   },
   "footer": {
-    "tagline": "AI & Machine Learning Engineer · Lomé, Togo",
-    "rights": "All rights reserved.",
+    "tagline": "AI & Machine Learning Engineer",
     "privacy": "Privacy",
     "terms": "Terms of use",
-    "top": "Back to top"
+    "label": "Footer links"
+  },
+  "detail": {
+    "close": "Close",
+    "problem": "The problem",
+    "done": "What I did",
+    "result": "The result",
+    "tools": "Tools"
+  },
+  "visuals": {
+    "oren": [
+      [
+        "user",
+        "Two alloco with fish, please"
+      ],
+      [
+        "bot",
+        "2 × Alloco + Poisson, total 4,000 FCFA. Shall I confirm?"
+      ],
+      [
+        "user",
+        "Yes"
+      ]
+    ],
+    "tdev": "Pets under 10 kg are allowed, for 15 euros per night."
   }
 }

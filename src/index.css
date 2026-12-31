@@ -3,104 +3,136 @@
 @tailwind utilities;
 
 @layer base {
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-  }
-
-  html,
-  body,
-  #root {
-    background: #0c0c0c;
-  }
-
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    background: #0b0f16;
   }
 
   body {
-    @apply m-0 p-0 font-sans text-mist antialiased;
+    @apply m-0 bg-night font-sans text-mist antialiased;
+    font-size: 17px;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   ::selection {
-    background: #b600a8;
-    color: #fff;
+    background: #4a90f0;
+    color: #0f1520;
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-mist ring-offset-2 ring-offset-night;
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
   }
 }
 
 @layer components {
-  /* Silver gradient type used by every big heading */
-  .hero-heading {
-    background: linear-gradient(180deg, #646973 0%, #bbccd7 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+  .wrap {
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10;
   }
 
-  .heading-xl {
-    @apply font-black uppercase leading-none tracking-tight;
-    font-size: clamp(3rem, 12vw, 160px);
+  .section {
+    @apply py-24 md:py-32;
   }
 
-  .container-page {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8 md:px-10;
+  .h-section {
+    @apply font-medium;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
   }
 
-  .section-dark {
-    @apply relative z-10 -mt-10 rounded-t-[40px] bg-night px-5 py-20 sm:-mt-12 sm:rounded-t-[50px] sm:px-8 sm:py-24 md:-mt-14 md:rounded-t-[60px] md:px-10 md:py-32;
+  .h-project {
+    @apply font-medium;
+    font-size: clamp(1.875rem, 3.2vw, 2.75rem);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
   }
 
-  .section-light {
-    @apply relative z-10 -mt-10 rounded-t-[40px] bg-white px-5 py-20 text-night sm:-mt-12 sm:rounded-t-[50px] sm:px-8 sm:py-24 md:-mt-14 md:rounded-t-[60px] md:px-10 md:py-32;
+  .btn {
+    @apply inline-flex h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[10px] px-5 text-[15px] font-medium transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.98];
   }
 
-  .btn-gradient {
-    @apply inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full px-8 py-3 text-xs font-medium uppercase tracking-widest text-white transition-transform duration-200 hover:scale-[1.03] sm:px-10 sm:py-3.5 sm:text-sm md:px-12 md:py-4 md:text-base;
-    background: linear-gradient(123deg, #18011f 7%, #b600a8 37%, #7621b0 72%, #be4c00 100%);
-    box-shadow: 0px 4px 4px rgba(181, 1, 167, 0.25), inset 4px 4px 12px #7721b1;
-    outline: 2px solid #fff;
-    outline-offset: -3px;
+  .btn-ink {
+    @apply btn bg-ink text-white hover:bg-[#243044];
   }
 
-  .btn-ghost-dark {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-mist px-6 py-2.5 text-sm font-medium uppercase tracking-widest text-mist transition-colors duration-200 hover:bg-mist/10 sm:px-8 sm:py-3;
+  .btn-light {
+    @apply btn bg-mist text-ink hover:bg-white;
   }
 
-  .btn-ghost-light {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-night px-6 py-2.5 text-sm font-medium uppercase tracking-widest text-night transition-colors duration-200 hover:bg-night/5 sm:px-8 sm:py-3;
+  .btn-quiet {
+    @apply btn bg-night-raised text-mist hover:bg-[#243044];
   }
 
-  .tile {
-    @apply relative h-[195px] w-[300px] shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-carbon sm:h-[270px] sm:w-[420px];
+  .link {
+    @apply inline-flex items-center gap-1.5 font-medium underline decoration-1 underline-offset-[5px] transition-opacity duration-150 hover:opacity-70;
   }
 
-  .chip-dark {
-    @apply inline-flex items-center rounded-full border border-mist/25 px-3 py-1 text-xs font-light uppercase tracking-wider text-mist;
+  .tint:hover {
+    background-color: color-mix(in srgb, currentColor 11%, transparent);
   }
 
-  .chip-light {
-    @apply inline-flex items-center rounded-full border border-night/20 px-3 py-1 text-xs font-light uppercase tracking-wider text-night;
-  }
-
-  .field-dark {
-    @apply w-full rounded-2xl border border-mist/20 bg-white/[0.03] px-5 py-3.5 font-light text-mist placeholder:text-steel transition focus:border-mist/60 focus:outline-none;
+  .field {
+    @apply w-full rounded-[10px] border border-ink/15 bg-white px-4 py-3 text-[16px] text-ink placeholder:text-ink-faint transition-colors duration-150 hover:border-ink/30 focus:border-ink focus:outline-none;
   }
 }
 
+/* A heading that gains its weight when it enters the screen. */
+.weigh {
+  font-weight: 100;
+  transition: font-weight 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.weigh[data-on='true'] {
+  font-weight: 640;
+}
+
+.rise {
+  animation: rise 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* The clicked tile grows into the detail window. */
+::view-transition-group(detail) {
+  animation-duration: 480ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-old(detail),
+::view-transition-new(detail) {
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  overflow: clip;
+  border-radius: 28px;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 300ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .weigh {
+    font-weight: 640;
+  }
   html {
     scroll-behavior: auto;
   }
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

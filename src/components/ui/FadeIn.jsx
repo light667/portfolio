@@ -1,17 +1,15 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-const EASE = [0.25, 0.1, 0.25, 1];
-
-// Fades and slides its children in once they enter the viewport.
-const FadeIn = ({ as = 'div', children, delay = 0, duration = 0.7, x = 0, y = 30, className = '', ...rest }) => {
+// The one entrance of the site: a short fade and rise.
+const FadeIn = ({ as = 'div', children, delay = 0, y = 12, className = '', ...rest }) => {
   const Component = motion[as] ?? motion.div;
   return (
     <Component
-      initial={{ opacity: 0, x, y }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, margin: '50px', amount: 0 }}
-      transition={{ duration, delay, ease: EASE }}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '0px 0px -8% 0px' }}
+      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
       {...rest}
     >

@@ -1,12 +1,12 @@
 {
-  "name": "Light DJOSSOU — AI & Machine Learning Engineer",
+  "name": "Light Djossou, ingénieur IA & Machine Learning",
   "short_name": "Light DJOSSOU",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
   ],
-  "theme_color": "#0C0C0C",
-  "background_color": "#0C0C0C",
+  "theme_color": "#4A90F0",
+  "background_color": "#4A90F0",
   "display": "standalone",
   "start_url": "/"
 }

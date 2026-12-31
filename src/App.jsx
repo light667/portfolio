@@ -1,12 +1,10 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { motion, useScroll, useSpring } from 'framer-motion';
 import Header from './components/Header';
-import Hero from './components/Hero';
+import Scene from './components/Scene';
+import { DetailProvider } from './components/DetailContext';
 import About from './components/About';
 import Services from './components/Services';
-import Pipelines from './components/Pipelines';
-import BootScreen from './components/fx/BootScreen';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
 import Skills from './components/Skills';
@@ -18,29 +16,25 @@ import PrivacyPolicy from './components/PrivacyPolicy';
 import TermsOfService from './components/TermsOfService';
 
 const PortfolioPage = () => {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
-
   return (
+    <DetailProvider>
     <div className="min-h-screen bg-night" style={{ overflowX: 'clip' }}>
       <a
         href="#about"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-magenta focus:px-4 focus:py-2 focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
       >
-        Skip to content
+        Aller au contenu
       </a>
-      <motion.div className="fixed inset-x-0 top-0 z-[60] h-1 origin-left bg-gradient-to-r from-magenta via-grape to-ember" style={{ scaleX }} />
 
-      <BootScreen />
       <Header />
 
       <main>
-        <Hero />
-        <About />
-        <Services />
+        <Scene>
+          <About />
+        </Scene>
         <Projects />
+        <Services />
         <Experience />
-        <Pipelines />
         <Skills />
         <Achievements />
         <Contact />
@@ -49,6 +43,7 @@ const PortfolioPage = () => {
       <Footer />
       <CookieNotice />
     </div>
+    </DetailProvider>
   );
 };
 
