@@ -5,7 +5,9 @@ const LIGHT = 100;
 
 // "Light" set in a variable font. Its letters load their weights on arrival,
 // then get lighter as the cursor comes near.
-const WeightName = ({ className = '', style }) => {
+// `weightsRef` shares the live weights with the 3D letters; once those are on screen
+// (`drawnRef`), the hidden text keeps its full weight and the browser has no layout to redo.
+const WeightName = ({ className = '', style, weightsRef, drawnRef }) => {
   const rootRef = useRef(null);
   const lettersRef = useRef([]);
 
@@ -14,6 +16,7 @@ const WeightName = ({ className = '', style }) => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
     const weights = letters.map(() => LIGHT);
+    if (weightsRef) weightsRef.current = weights;
     const start = performance.now();
     let pointer = null;
     let frame = 0;
@@ -36,7 +39,7 @@ const WeightName = ({ className = '', style }) => {
         const next = weights[i] + (target - weights[i]) * step;
         if (Math.abs(target - next) > 0.6 || now - start < 900) moving = true;
         weights[i] = next;
-        el.style.fontWeight = Math.round(next);
+        if (!drawnRef?.current) el.style.fontWeight = Math.round(next);
       });
       frame = moving ? requestAnimationFrame(tick) : 0;
     };
@@ -71,7 +74,7 @@ const WeightName = ({ className = '', style }) => {
       window.removeEventListener('scroll', onScroll);
       document.documentElement.removeEventListener('pointerleave', onLeave);
     };
-  }, []);
+  }, [weightsRef, drawnRef]);
 
   return (
     <span ref={rootRef} aria-hidden="true" className={`flex select-none justify-center ${className}`} style={style}>

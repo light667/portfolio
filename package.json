@@ -19,7 +19,8 @@
     "react-dom": "^18.3.1",
     "react-i18next": "^15.0.1",
     "react-router-dom": "^7.14.0",
-    "tailwind-merge": "^2.5.2"
+    "tailwind-merge": "^2.5.2",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.9.0",

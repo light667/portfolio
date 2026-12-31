@@ -13,7 +13,7 @@ const readSavedLang = () => {
   } catch {
     /* storage unavailable */
   }
-  return 'fr';
+  return 'en';
 };
 
 i18n.use(initReactI18next).init({
@@ -22,7 +22,7 @@ i18n.use(initReactI18next).init({
     fr: { translation: translationFR },
   },
   lng: readSavedLang(),
-  fallbackLng: 'fr',
+  fallbackLng: 'en',
   interpolation: { escapeValue: false },
 });
 

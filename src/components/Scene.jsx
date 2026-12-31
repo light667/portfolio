@@ -11,6 +11,12 @@ const DOTS = 2100;
 // Length of the hero's exit, in screens of scroll.
 const EXIT = 1.05;
 
+// Where the browser draws the baseline of the DOM letters, from the top of the stage.
+const baselineOf = (ctx, letter, rect, top) => {
+  const m = ctx.measureText(letter.textContent);
+  return rect.top - top + (rect.height - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent;
+};
+
 // Fills the shapes of the DOM letters with exactly `count` points.
 const sampleLetters = (letters, box, count) => {
   const previous = letters.map((el) => el.style.fontWeight);
@@ -26,10 +32,7 @@ const sampleLetters = (letters, box, count) => {
   const ctx = off.getContext('2d', { willReadFrequently: true });
   ctx.font = `${HEAVY} ${size}px ${style.fontFamily}`;
   letters.forEach((el, i) => {
-    const m = ctx.measureText(el.textContent);
-    const content = m.fontBoundingBoxAscent + m.fontBoundingBoxDescent;
-    const baseline = rects[i].top - box.top + (rects[i].height - content) / 2 + m.fontBoundingBoxAscent;
-    ctx.fillText(el.textContent, rects[i].left - box.left, baseline);
+    ctx.fillText(el.textContent, rects[i].left - box.left, baselineOf(ctx, el, rects[i], box.top));
   });
   const { data } = ctx.getImageData(0, 0, off.width, off.height);
   // Regular halftone: the tightest hexagonal grid that fits `count` dots; spare dots hide behind others.
@@ -62,6 +65,9 @@ const Scene = ({ children }) => {
   const { t } = useTranslation();
   const stageRef = useRef(null);
   const canvasRef = useRef(null);
+  const solidRef = useRef(null);
+  const weightsRef = useRef(null);
+  const drawnRef = useRef(false);
   const nameRef = useRef(null);
   const photoRef = useRef(null);
   const introRef = useRef(null);
@@ -79,6 +85,7 @@ const Scene = ({ children }) => {
     let shown = -1;
     let last = 0;
     let frame = 0;
+    let solid = null;
 
     const goal = () => {
       const p = clamp(window.scrollY / (window.innerHeight * EXIT));
@@ -136,6 +143,7 @@ const Scene = ({ children }) => {
       const c = p < 0.32 ? mix(SKY, DUSK, smooth(0.08, 0.32, p)) : mix(DUSK, NIGHT, smooth(0.3, 0.62, p));
       stage.style.backgroundColor = `rgb(${c.join(',')})`;
       nameRef.current.style.opacity = 1 - smooth(0.05, 0.13, p);
+      solid?.setProgress(p);
       const leave = smooth(0.08, 0.5, p);
       photoRef.current.style.transform = `translate3d(0, calc((105% + 200px) * ${leave}), 0)`;
       photoRef.current.style.visibility = leave === 1 ? 'hidden' : 'visible';
@@ -161,6 +169,7 @@ const Scene = ({ children }) => {
     };
     const refresh = () => {
       measure();
+      solid?.resize();
       wake();
     };
 
@@ -171,7 +180,57 @@ const Scene = ({ children }) => {
     const ro = new ResizeObserver(refresh);
     ro.observe(stage);
     window.addEventListener('scroll', wake, { passive: true });
+
+    // The solid letters come after everything else; the flat ones stay for reduced motion,
+    // data saving or no WebGL.
+    let alive = true;
+    const flat = () => {
+      drawnRef.current = false;
+      nameRef.current?.style.removeProperty('visibility');
+      solid?.dispose();
+      solid = null;
+      solidRef.current?.style.setProperty('opacity', 0);
+      paint(goal());
+    };
+    const rise = async () => {
+      try {
+        const [{ createLetters3d }] = await Promise.all([import('../lib/letters3d'), document.fonts?.ready]);
+        if (!alive) return;
+        const layout = () => {
+          const style = getComputedStyle(letters[0]);
+          ctx.save();
+          ctx.font = `${HEAVY} ${style.fontSize} ${style.fontFamily}`;
+          const box = stage.getBoundingClientRect();
+          const first = letters[0].getBoundingClientRect();
+          const end = letters[letters.length - 1].getBoundingClientRect().right;
+          const baseline = baselineOf(ctx, letters[0], first, box.top);
+          ctx.restore();
+          return { size: parseFloat(style.fontSize), spacing: parseFloat(style.letterSpacing) || 0, center: (first.left + end) / 2 - box.left, baseline };
+        };
+        solid = createLetters3d({
+          canvas: solidRef.current,
+          stage,
+          letters,
+          weights: weightsRef.current,
+          layout,
+          onReady: () => {
+            nameRef.current.style.visibility = 'hidden';
+            drawnRef.current = true;
+            letters.forEach((el) => (el.style.fontWeight = HEAVY));
+          },
+          onLost: flat,
+        });
+        solid.setProgress(goal());
+      } catch {
+        flat();
+      }
+    };
+    const wanted = !reduced && !navigator.connection?.saveData;
+    const timer = wanted ? setTimeout(rise, 900) : 0;
     return () => {
+      alive = false;
+      clearTimeout(timer);
+      solid?.dispose();
       cancelAnimationFrame(frame);
       ro.disconnect();
       window.removeEventListener('scroll', wake);
@@ -184,9 +243,10 @@ const Scene = ({ children }) => {
         <h1 className="sr-only">{t('hero.h1')}</h1>
 
         <div ref={nameRef} className="absolute inset-x-0 top-0 pt-[72px] md:pt-[6svh]">
-          <WeightName className="-ml-[0.02em] leading-[0.92] tracking-[-0.05em] text-white" style={{ fontSize: 'min(39.5vw, 74svh)' }} />
+          <WeightName weightsRef={weightsRef} drawnRef={drawnRef} className="-ml-[0.02em] leading-[0.92] tracking-[-0.05em] text-white" style={{ fontSize: 'min(39.5vw, 74svh)' }} />
         </div>
 
+        <canvas ref={solidRef} className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true" />
         <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true" />
 
         <div className="pointer-events-none absolute inset-x-0 bottom-[188px] top-[calc(72px+19vw)] flex items-end justify-center md:bottom-0 md:top-auto md:h-[64svh]">
